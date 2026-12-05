@@ -1,12 +1,9 @@
+-- Grounded in merqle-run (contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def merqle_runUnitCostWei : Nat := 100000
+def merqle_runMaxCap : Nat := 10000
+def merqle_runDecimals : Nat := 18
+inductive MerqleRunErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
